@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Rocklore Social: Wasserzeichen auf Bilder und Videos, exportieren und teilen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Rocklore Social</title>
+<style>
+:root{color-scheme:dark;--bg:#101116;--panel:#191b24;--panel2:#222530;--line:#303341;--text:#f4f5f8;--muted:#a6aaba;--accent:#9d8cff;--accent2:#6f5ce8;--good:#75d6a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#302750 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;max-width:980px;margin:auto}h1{font-size:clamp(25px,5vw,36px);margin:0 0 5px;letter-spacing:-.7px}header p{margin:0;color:var(--muted)}
+main{max-width:980px;margin:auto;padding:0 16px 40px;display:grid;gap:14px}
+.card{background:linear-gradient(145deg,#1c1e28,#171922);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 35px #0003}
+h2{font-size:17px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
+input,select,button{font:inherit}input[type=text],input[type=number],select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px}
+input[type=file]{width:100%;padding:12px;background:var(--panel2);border:1px dashed #55596b;border-radius:12px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent2);color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#303341}button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.previewWrap{background:#090a0e;border:1px solid var(--line);border-radius:15px;overflow:hidden;min-height:180px;display:grid;place-items:center}
+canvas{display:block;max-width:100%;max-height:62vh;width:auto;height:auto}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.installBar{display:none;margin:0 16px 14px;max-width:948px;padding:12px 14px;border:1px solid #554b88;background:#211e32;border-radius:14px;align-items:center;gap:10px}
+.installBar button{white-space:nowrap}.hint{padding:10px 12px;border-radius:12px;background:#222530;color:#c5c8d4;font-size:12px;margin-top:10px}
+.fileMeta{font-size:12px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}
+#videoSource{display:none;max-width:100%;max-height:62vh}
+.small{font-size:12px;color:var(--muted)}.status{color:var(--good);min-height:20px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.pill{display:inline-block;background:#302b4d;color:#d9d2ff;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+footer{max-width:980px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.row>*{min-width:42%}}
+</style>
+</head>
+<body>
+<header>
+ <span class="pill">CREATOR TOOLKIT · BETA</span>
+ <h1>Rocklore Social</h1>
+ <p>Dein Branding auf Bild und Video. Exportieren. Teilen. Fertig.</p>
+</header>
+<div class="installBar" id="installBar"><span style="flex:1">Rocklore Social auf deinem Handy installieren</span><button id="installBtn">Installieren</button></div>
+<main>
+ <section class="card">
+  <h2>1 · Medien auswählen</h2>
+  <input id="mediaInput" type="file" accept="image/*,video/*">
+  <p class="small">Unterstützt gängige Bildformate und Videos. Die Verarbeitung erfolgt lokal auf deinem Gerät.</p><div class="fileMeta" id="fileMeta">Noch keine Datei ausgewählt.</div>
+  <div class="previewWrap" id="previewWrap"><span class="small">Deine Vorschau erscheint hier</span><canvas id="canvas" hidden></canvas><video id="videoSource" controls playsinline></video></div>
+ </section>
+ <section class="card">
+  <h2>2 · Wasserzeichen gestalten</h2>
+  <div class="grid">
+   <div class="full"><label for="wmText">Schriftzug / Markenname</label><input id="wmText" type="text" value="@deinname" maxlength="60"></div>
+   <div><label for="logoInput">Oder eigenes Logo (PNG/JPG)</label><input id="logoInput" type="file" accept="image/*"></div>
+   <div><label for="position">Position</label><select id="position"><option value="br">Unten rechts</option><option value="bl">Unten links</option><option value="tr">Oben rechts</option><option value="tl">Oben links</option><option value="center">Mitte</option></select></div>
+   <div><label for="opacity">Transparenz: <b id="opacityVal">65%</b></label><input id="opacity" type="range" min="10" max="100" value="65"></div>
+   <div><label for="scale">Größe: <b id="scaleVal">6%</b></label><input id="scale" type="range" min="2" max="18" value="6"></div>
+   <div><label for="margin">Randabstand: <b id="marginVal">4%</b></label><input id="margin" type="range" min="1" max="12" value="4"></div>
+   <div><label for="color">Schriftfarbe</label><input id="color" type="color" value="#ffffff" style="width:100%;height:42px;background:#222530;border:1px solid var(--line);border-radius:10px;padding:4px"></div>
+   <div><label for="shadow">Lesbarkeit</label><select id="shadow"><option value="yes">Mit Schatten</option><option value="no">Ohne Schatten</option></select></div>
+   <div><label for="plate">Hintergrund</label><select id="plate"><option value="none">Keiner</option><option value="dark">Dunkle Fläche</option><option value="light">Helle Fläche</option></select></div>
+   <div><label for="outline">Kontur</label><select id="outline"><option value="none">Keine</option><option value="dark">Dunkel</option><option value="light">Hell</option></select></div>
+   <div><label for="quality">Bildqualität</label><select id="quality"><option value="png">PNG · verlustfrei</option><option value="jpeg">JPG · kleinere Datei</option></select></div>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="secondary" id="resetBtn">Zurücksetzen</button><button class="secondary" id="savePresetBtn">Einstellungen merken</button><button id="applyBtn">Vorschau aktualisieren</button></div><div class="hint">Tipp: Mit „Einstellungen merken“ bleiben dein Markenname und dein Wasserzeichen-Stil auf diesem Gerät gespeichert.</div>
+  <p class="small">Bei Videos wird das Wasserzeichen beim Export über alle Frames gelegt. Exportiert wird als WebM, sofern der Browser das Format unterstützt.</p>
+ </section>
+ <section class="card">
+  <h2>3 · Exportieren & veröffentlichen</h2>
+  <div class="row">
+   <button id="exportBtn" disabled>Medien exportieren</button>
+   <button class="secondary" id="shareBtn" disabled>Teilen / posten</button>
+  </div>
+  <p class="small">Bei Bildern kannst du PNG oder JPG wählen. Videos werden als WebM exportiert, wenn dein Browser dies unterstützt. Die Teilen-Funktion öffnet die native Freigabe deines Geräts, sofern verfügbar. Für direktes Veröffentlichen in Instagram, TikTok, Facebook oder YouTube sind offizielle Plattform-APIs, Kontoberechtigungen und je nach Plattform Freigaben nötig. Diese Beta lädt nichts ohne deine Aktion hoch.</p>
+  <div class="status" id="status" aria-live="polite"></div>
+ </section>
+</main>
+<footer>Rocklore Social · Lokale Beta. Deine Medien verlassen das Gerät nicht, solange du sie nicht selbst teilst.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:true});
+const video=$('videoSource');
+let sourceImage=null,logo=null,mediaType=null,originalFile=null,exportedBlob=null,raf=0,recorder=null,chunks=[],mediaUrl=null,logoUrl=null,installPrompt=null;
+const setStatus=t=>$('status').textContent=t;
+function updateLabels(){$('opacityVal').textContent=$('opacity').value+'%';$('scaleVal').textContent=$('scale').value+'%';$('marginVal').textContent=$('margin').value+'%'}
+function revokeMedia(){if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}}
+function revokeLogo(){if(logoUrl){URL.revokeObjectURL(logoUrl);logoUrl=null}}
+function updatePreview(){if(mediaType==='image'&&sourceImage)paint(sourceImage);else if(mediaType==='video'&&video.readyState>=2)paint(video)}
+['opacity','scale','margin'].forEach(id=>$(id).addEventListener('input',()=>{updateLabels();updatePreview()}));
+['wmText','position','color','shadow','plate','outline'].forEach(id=>$(id).addEventListener('input',updatePreview));
+$('logoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){setStatus('Bitte eine Bilddatei als Logo auswählen.');return}revokeLogo();logo=null;const im=new Image();logoUrl=URL.createObjectURL(f);im.onload=()=>{logo=im;updatePreview();setStatus('Logo geladen.')};im.onerror=()=>setStatus('Logo konnte nicht geladen werden.');im.src=logoUrl});
+$('mediaInput').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;const ok=f.type.startsWith('image/')||f.type.startsWith('video/');if(!ok){setStatus('Dieses Dateiformat wird nicht unterstützt.');return}
+ revokeMedia();originalFile=f;exportedBlob=null;$('exportBtn').disabled=false;$('shareBtn').disabled=true;$('fileMeta').textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;
+ if(f.type.startsWith('image/')){mediaType='image';video.pause();video.style.display='none';sourceImage=new Image();mediaUrl=URL.createObjectURL(f);sourceImage.onload=()=>{canvas.hidden=false;updatePreview();setStatus('Bild geladen. Wasserzeichen kann angepasst werden.')};sourceImage.onerror=()=>setStatus('Bild konnte nicht geladen werden.');sourceImage.src=mediaUrl}
+ else{mediaType='video';sourceImage=null;canvas.hidden=false;video.style.display='block';mediaUrl=URL.createObjectURL(f);video.src=mediaUrl;video.onloadeddata=()=>{updatePreview();setStatus('Video geladen. Tippe auf Wiedergabe für die Vorschau.')};video.onplay=()=>renderVideoFrame();video.onpause=()=>{cancelAnimationFrame(raf);updatePreview()}}
+});
+function dims(){return mediaType==='video'?{w:video.videoWidth,h:video.videoHeight}:{w:sourceImage?.naturalWidth||0,h:sourceImage?.naturalHeight||0}}
+function paint(base){const {w,h}=dims();if(!w||!h)return;canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);ctx.drawImage(base,0,0,w,h);drawWatermark(w,h)}
+function drawWatermark(w,h){const text=$('wmText').value.trim(),opacity=+$('opacity').value/100,scale=+$('scale').value/100,margin=+$('margin').value/100;let ww=0,hh=0;
+ ctx.save();ctx.globalAlpha=opacity;
+ if(logo){ww=Math.min(w*scale*2.4,w*.45);hh=ww*(logo.height/logo.width)}else{const fontSize=Math.max(14,h*scale);ctx.font=`800 ${fontSize}px system-ui,sans-serif`;ww=ctx.measureText(text).width;hh=fontSize*1.25}
+ const p=$('position').value,pad=Math.min(w,h)*margin;let x=pad,y=h-pad;
+ if(p==='br'){x=w-pad-ww;y=h-pad}else if(p==='bl'){x=pad;y=h-pad}else if(p==='tr'){x=w-pad-ww;y=pad+hh}else if(p==='tl'){x=pad;y=pad+hh}else{x=(w-ww)/2;y=(h+hh)/2}
+ if($('plate').value!=='none'&&!logo){const ph=hh*1.35,pw=ww+hh*.55;ctx.fillStyle=$('plate').value==='dark'?'rgba(0,0,0,.62)':'rgba(255,255,255,.78)';roundRect(ctx,x-hh*.28,y-hh*.98,pw,ph,hh*.18);ctx.fill()}
+ if(logo){ctx.drawImage(logo,x,y-hh,ww,hh)}else if(text){ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font=`800 ${Math.max(14,h*scale)}px system-ui,sans-serif`;ctx.lineJoin='round';const outline=$('outline').value;if(outline!=='none'){ctx.strokeStyle=outline==='dark'?'#000':'#fff';ctx.lineWidth=Math.max(2,h*.0035);ctx.strokeText(text,x,y)}ctx.fillStyle=$('color').value;if($('shadow').value==='yes'){ctx.shadowColor='#000';ctx.shadowBlur=Math.max(3,h*.008);ctx.shadowOffsetX=1;ctx.shadowOffsetY=2}ctx.fillText(text,x,y)}
+ ctx.restore();
+}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function renderVideoFrame(){if(video.paused||video.ended)return;paint(video);raf=requestAnimationFrame(renderVideoFrame)}
+$('applyBtn').onclick=()=>{updatePreview();setStatus('Vorschau aktualisiert.')};
+$('resetBtn').onclick=()=>{$('wmText').value='@rocklore';$('position').value='br';$('opacity').value=75;$('scale').value=6;$('margin').value=4;$('color').value='#ffffff';$('shadow').value='yes';$('plate').value='none';$('outline').value='dark';$('quality').value='png';logo=null;revokeLogo();$('logoInput').value='';updateLabels();updatePreview()};
+$('savePresetBtn').onclick=()=>{const ids=['wmText','position','opacity','scale','margin','color','shadow','plate','outline','quality'];const preset={};ids.forEach(id=>preset[id]=$(id).value);try{localStorage.setItem('rocklorePreset',JSON.stringify(preset));setStatus('Deine Einstellungen wurden auf diesem Gerät gespeichert.')}catch(e){setStatus('Speichern ist in diesem Browser nicht verfügbar.')}};
+try{const preset=JSON.parse(localStorage.getItem('rocklorePreset')||'null');if(preset)Object.entries(preset).forEach(([id,v])=>{if($(id))$(id).value=v})}catch(e){}updateLabels();
+function canvasBlob(type,quality){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Datei konnte nicht erstellt werden.')),type,quality))}
+$('exportBtn').onclick=async()=>{
+ if(!mediaType)return;$('exportBtn').disabled=true;setStatus('Export wird vorbereitet …');
+ try{
+  if(mediaType==='image'){updatePreview();const jpg=$('quality').value==='jpeg';exportedBlob=await canvasBlob(jpg?'image/jpeg':'image/png',jpg?.92:undefined)}
+  else{
+   if(!canvas.captureStream||!window.MediaRecorder)throw new Error('Videoexport wird von diesem Browser nicht unterstützt. Bitte Chrome in aktueller Version verwenden.');
+   video.pause();video.currentTime=0;await new Promise((resolve,reject)=>{const done=()=>{video.removeEventListener('seeked',done);resolve()};video.addEventListener('seeked',done,{once:true});setTimeout(()=>reject(new Error('Video konnte nicht vorbereitet werden.')),5000)});
+   updatePreview();const stream=canvas.captureStream(30);let audioStream=null;try{audioStream=video.captureStream?.()||video.mozCaptureStream?.()}catch(e){}if(audioStream)audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+   const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   const stopped=new Promise(resolve=>recorder.onstop=resolve);recorder.start(500);await video.play();await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error('Fehler beim Lesen des Videos.'))});video.pause();recorder.stop();await stopped;stream.getTracks().forEach(t=>t.stop());exportedBlob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});video.currentTime=0;updatePreview();
+  }
+  $('shareBtn').disabled=false;const ext=mediaType==='image'?($('quality').value==='jpeg'?'jpg':'png'):'webm';const url=URL.createObjectURL(exportedBlob);const a=document.createElement('a');a.href=url;a.download=`rocklore-social-${Date.now()}.${ext}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);setStatus('Export fertig! Die Datei wurde zum Speichern vorbereitet.');
+ }catch(err){try{if(recorder?.state==='recording')recorder.stop()}catch(e){}setStatus(err.message||'Export fehlgeschlagen.')}finally{$('exportBtn').disabled=false}
+};
+$('shareBtn').onclick=async()=>{if(!exportedBlob)return;const ext=mediaType==='image'?($('quality').value==='jpeg'?'jpg':'png'):'webm',type=exportedBlob.type||'application/octet-stream',file=new File([exportedBlob],`rocklore-social.${ext}`,{type});try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Rocklore Social',text:'Mit Rocklore Social gebrandet.'})}else{setStatus('Direktes Teilen wird hier nicht unterstützt. Die exportierte Datei liegt in deinen Downloads und kann von dort geteilt werden.')}}catch(e){if(e.name!=='AbortError')setStatus('Teilen konnte nicht gestartet werden.')}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBar').style.display='flex'});$('installBtn').onclick=async()=>{if(!installPrompt){setStatus('Öffne das Chrome-Menü und wähle „App installieren“.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBar').style.display='none'};window.addEventListener('appinstalled',()=>{setStatus('Rocklore Social wurde installiert. 🤘');$('installBar').style.display='none'});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
