@@ -8,13 +8,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Rocklore Social: Wasserzeichen auf Bilder und Videos, exportieren und teilen.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Rocklore Social</title>
 <style>
 :root{color-scheme:dark;--bg:#101116;--panel:#191b24;--panel2:#222530;--line:#303341;--text:#f4f5f8;--muted:#a6aaba;--accent:#9d8cff;--accent2:#6f5ce8;--good:#75d6a3}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#302750 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:22px 18px 14px;max-width:980px;margin:auto}h1{font-size:clamp(25px,5vw,36px);margin:0 0 5px;letter-spacing:-.7px}header p{margin:0;color:var(--muted)}
+header{padding:22px 18px 14px;max-width:980px;margin:auto}.brandline{display:flex;align-items:center;gap:13px}.brandmark{width:58px;height:58px;flex:0 0 58px;border-radius:17px;background:linear-gradient(145deg,#29233f,#171522);border:1px solid #554b88;display:grid;place-items:center;box-shadow:0 8px 26px #0005}.brandmark svg{width:44px;height:44px}.brandline h1{margin-top:4px}h1{font-size:clamp(25px,5vw,36px);margin:0 0 5px;letter-spacing:-.7px}header p{margin:0;color:var(--muted)}
 main{max-width:980px;margin:auto;padding:0 16px 40px;display:grid;gap:14px}
 .card{background:linear-gradient(145deg,#1c1e28,#171922);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 35px #0003}
 h2{font-size:17px;margin:0 0 12px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}
@@ -41,8 +39,7 @@ footer{max-width:980px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font
 </head>
 <body>
 <header>
- <span class="pill">CREATOR TOOLKIT · BETA</span>
- <h1>Rocklore Social</h1>
+ <div class="brandline"><div class="brandmark" aria-label="Rocklore Social Logo"><svg viewBox="0 0 64 64" role="img" aria-label="Rocklore R Logo"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6b8ff"/><stop offset="1" stop-color="#755ce8"/></linearGradient></defs><path d="M10 8h28c13 0 20 7 20 18 0 8-4 13-11 16l11 14H40L29 41h-5v15H10V8zm14 12v10h13c4 0 7-1 7-5s-3-5-7-5H24z" fill="url(#rg)"/></svg></div><div><span class="pill">CREATOR TOOLKIT · V4</span><h1>Rocklore Social</h1></div></div>
  <p>Dein Branding auf Bild und Video. Exportieren. Teilen. Fertig.</p>
 </header>
 <div class="installBar" id="installBar"><span style="flex:1">Rocklore Social auf deinem Handy installieren</span><button id="installBtn">Installieren</button></div>
@@ -56,16 +53,21 @@ footer{max-width:980px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font
  <section class="card">
   <h2>2 · Wasserzeichen gestalten</h2>
   <div class="grid">
+   <div class="full"><label for="template">Schnellvorlage</label><select id="template"><option value="custom">Eigener Stil</option><option value="clean">Clean · dezent</option><option value="bold">Bold · kontrastreich</option><option value="stamp">Stamp · Label</option><option value="guard">Guard · Kachel-Wasserzeichen</option></select></div>
    <div class="full"><label for="wmText">Schriftzug / Markenname</label><input id="wmText" type="text" value="@deinname" maxlength="60"></div>
-   <div><label for="logoInput">Oder eigenes Logo (PNG/JPG)</label><input id="logoInput" type="file" accept="image/*"></div>
+   <div><label for="logoInput">Eigenes Logo (PNG/JPG/SVG)</label><input id="logoInput" type="file" accept="image/*,.svg"></div>
+   <div><label for="logoMask">Logo-Maske</label><select id="logoMask"><option value="none">Originalform</option><option value="rounded">Abgerundet</option><option value="circle">Kreis</option><option value="hex">Sechseck</option></select></div>
    <div><label for="position">Position</label><select id="position"><option value="br">Unten rechts</option><option value="bl">Unten links</option><option value="tr">Oben rechts</option><option value="tl">Oben links</option><option value="center">Mitte</option></select></div>
    <div><label for="opacity">Transparenz: <b id="opacityVal">65%</b></label><input id="opacity" type="range" min="10" max="100" value="65"></div>
    <div><label for="scale">Größe: <b id="scaleVal">6%</b></label><input id="scale" type="range" min="2" max="18" value="6"></div>
    <div><label for="margin">Randabstand: <b id="marginVal">4%</b></label><input id="margin" type="range" min="1" max="12" value="4"></div>
+   <div><label for="font">Schriftstil</label><select id="font"><option value="system-ui,sans-serif">Modern</option><option value="Arial,sans-serif">Klassisch</option><option value="Georgia,serif">Editorial</option><option value="Impact,sans-serif">Impact</option><option value="monospace">Mono</option></select></div>
+   <div><label for="rotation">Drehwinkel: <b id="rotationVal">0°</b></label><input id="rotation" type="range" min="-45" max="45" value="0"></div>
    <div><label for="color">Schriftfarbe</label><input id="color" type="color" value="#ffffff" style="width:100%;height:42px;background:#222530;border:1px solid var(--line);border-radius:10px;padding:4px"></div>
    <div><label for="shadow">Lesbarkeit</label><select id="shadow"><option value="yes">Mit Schatten</option><option value="no">Ohne Schatten</option></select></div>
    <div><label for="plate">Hintergrund</label><select id="plate"><option value="none">Keiner</option><option value="dark">Dunkle Fläche</option><option value="light">Helle Fläche</option></select></div>
    <div><label for="outline">Kontur</label><select id="outline"><option value="none">Keine</option><option value="dark">Dunkel</option><option value="light">Hell</option></select></div>
+   <div><label for="repeat">Wasserzeichen-Muster</label><select id="repeat"><option value="no">Einzelnes Wasserzeichen</option><option value="yes">Über das ganze Bild</option></select></div>
    <div><label for="quality">Bildqualität</label><select id="quality"><option value="png">PNG · verlustfrei</option><option value="jpeg">JPG · kleinere Datei</option></select></div>
   </div>
   <div class="row" style="margin-top:14px"><button class="secondary" id="resetBtn">Zurücksetzen</button><button class="secondary" id="savePresetBtn">Einstellungen merken</button><button id="applyBtn">Vorschau aktualisieren</button></div><div class="hint">Tipp: Mit „Einstellungen merken“ bleiben dein Markenname und dein Wasserzeichen-Stil auf diesem Gerät gespeichert.</div>
@@ -88,13 +90,15 @@ const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:true});
 const video=$('videoSource');
 let sourceImage=null,logo=null,mediaType=null,originalFile=null,exportedBlob=null,raf=0,recorder=null,chunks=[],mediaUrl=null,logoUrl=null,installPrompt=null;
 const setStatus=t=>$('status').textContent=t;
-function updateLabels(){$('opacityVal').textContent=$('opacity').value+'%';$('scaleVal').textContent=$('scale').value+'%';$('marginVal').textContent=$('margin').value+'%'}
+function updateLabels(){$('opacityVal').textContent=$('opacity').value+'%';$('scaleVal').textContent=$('scale').value+'%';$('marginVal').textContent=$('margin').value+'%';$('rotationVal').textContent=$('rotation').value+'°'}
 function revokeMedia(){if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}}
 function revokeLogo(){if(logoUrl){URL.revokeObjectURL(logoUrl);logoUrl=null}}
 function updatePreview(){if(mediaType==='image'&&sourceImage)paint(sourceImage);else if(mediaType==='video'&&video.readyState>=2)paint(video)}
-['opacity','scale','margin'].forEach(id=>$(id).addEventListener('input',()=>{updateLabels();updatePreview()}));
+['opacity','scale','margin','rotation'].forEach(id=>$(id).addEventListener('input',()=>{updateLabels();updatePreview()}));
+['font','repeat','logoMask'].forEach(id=>$(id).addEventListener('change',updatePreview));
+$('template').addEventListener('change',()=>{const v=$('template').value;const presets={clean:{opacity:48,scale:4,plate:'none',outline:'none',shadow:'yes',rotation:0,repeat:'no',font:'system-ui,sans-serif'},bold:{opacity:95,scale:8,plate:'dark',outline:'light',shadow:'yes',rotation:0,repeat:'no',font:'Impact,sans-serif'},stamp:{opacity:88,scale:6,plate:'dark',outline:'none',shadow:'no',rotation:-8,repeat:'no',font:'Georgia,serif'},guard:{opacity:24,scale:4,plate:'none',outline:'none',shadow:'no',rotation:-25,repeat:'yes',font:'Arial,sans-serif'}};const a=presets[v];if(a)Object.entries(a).forEach(([k,val])=>$(k).value=val);updateLabels();updatePreview()});
 ['wmText','position','color','shadow','plate','outline'].forEach(id=>$(id).addEventListener('input',updatePreview));
-$('logoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){setStatus('Bitte eine Bilddatei als Logo auswählen.');return}revokeLogo();logo=null;const im=new Image();logoUrl=URL.createObjectURL(f);im.onload=()=>{logo=im;updatePreview();setStatus('Logo geladen.')};im.onerror=()=>setStatus('Logo konnte nicht geladen werden.');im.src=logoUrl});
+$('logoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')&&!/\.svg$/i.test(f.name)){setStatus('Bitte eine Bilddatei als Logo auswählen.');return}revokeLogo();logo=null;const im=new Image();logoUrl=URL.createObjectURL(f);im.onload=()=>{logo=im;updatePreview();setStatus('Logo geladen.')};im.onerror=()=>setStatus('Logo konnte nicht geladen werden.');im.src=logoUrl});
 $('mediaInput').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;const ok=f.type.startsWith('image/')||f.type.startsWith('video/');if(!ok){setStatus('Dieses Dateiformat wird nicht unterstützt.');return}
  revokeMedia();originalFile=f;exportedBlob=null;$('exportBtn').disabled=false;$('shareBtn').disabled=true;$('fileMeta').textContent=`${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;
@@ -105,18 +109,20 @@ function dims(){return mediaType==='video'?{w:video.videoWidth,h:video.videoHeig
 function paint(base){const {w,h}=dims();if(!w||!h)return;canvas.width=w;canvas.height=h;ctx.clearRect(0,0,w,h);ctx.drawImage(base,0,0,w,h);drawWatermark(w,h)}
 function drawWatermark(w,h){const text=$('wmText').value.trim(),opacity=+$('opacity').value/100,scale=+$('scale').value/100,margin=+$('margin').value/100;let ww=0,hh=0;
  ctx.save();ctx.globalAlpha=opacity;
+ if($('repeat').value==='yes'&&(logo||text)){const unit=Math.max(14,Math.min(w,h)*scale);const tileW=logo?Math.min(w*.24,unit*2.6):Math.max(unit*2.2,ctx.measureText(text).width*1.5);const tileH=logo?tileW*(logo.height/logo.width):unit*1.8;ctx.translate(w/2,h/2);ctx.rotate((+$('rotation').value)*Math.PI/180);for(let yy=-h;yy<=h;yy+=Math.max(tileH*2.5,h*.13)){for(let xx=-w;xx<=w;xx+=Math.max(tileW*1.7,w*.2)){ctx.save();ctx.translate(xx,yy);if(logo){drawLogoMark(-tileW/2,-tileH/2,tileW,tileH)}else{ctx.font=`800 ${unit}px ${$('font').value}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=$('color').value;ctx.fillText(text,0,0)}ctx.restore()}}ctx.restore();return}
  if(logo){ww=Math.min(w*scale*2.4,w*.45);hh=ww*(logo.height/logo.width)}else{const fontSize=Math.max(14,h*scale);ctx.font=`800 ${fontSize}px system-ui,sans-serif`;ww=ctx.measureText(text).width;hh=fontSize*1.25}
  const p=$('position').value,pad=Math.min(w,h)*margin;let x=pad,y=h-pad;
  if(p==='br'){x=w-pad-ww;y=h-pad}else if(p==='bl'){x=pad;y=h-pad}else if(p==='tr'){x=w-pad-ww;y=pad+hh}else if(p==='tl'){x=pad;y=pad+hh}else{x=(w-ww)/2;y=(h+hh)/2}
  if($('plate').value!=='none'&&!logo){const ph=hh*1.35,pw=ww+hh*.55;ctx.fillStyle=$('plate').value==='dark'?'rgba(0,0,0,.62)':'rgba(255,255,255,.78)';roundRect(ctx,x-hh*.28,y-hh*.98,pw,ph,hh*.18);ctx.fill()}
- if(logo){ctx.drawImage(logo,x,y-hh,ww,hh)}else if(text){ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font=`800 ${Math.max(14,h*scale)}px system-ui,sans-serif`;ctx.lineJoin='round';const outline=$('outline').value;if(outline!=='none'){ctx.strokeStyle=outline==='dark'?'#000':'#fff';ctx.lineWidth=Math.max(2,h*.0035);ctx.strokeText(text,x,y)}ctx.fillStyle=$('color').value;if($('shadow').value==='yes'){ctx.shadowColor='#000';ctx.shadowBlur=Math.max(3,h*.008);ctx.shadowOffsetX=1;ctx.shadowOffsetY=2}ctx.fillText(text,x,y)}
+ if(logo){drawLogoMark(x,y-hh,ww,hh)}else if(text){ctx.translate(x+ww/2,y-hh/2);ctx.rotate((+$('rotation').value)*Math.PI/180);x=-ww/2;y=hh/2;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font=`800 ${Math.max(14,h*scale)}px ${$('font').value}`;ctx.lineJoin='round';const outline=$('outline').value;if(outline!=='none'){ctx.strokeStyle=outline==='dark'?'#000':'#fff';ctx.lineWidth=Math.max(2,h*.0035);ctx.strokeText(text,x,y)}ctx.fillStyle=$('color').value;if($('shadow').value==='yes'){ctx.shadowColor='#000';ctx.shadowBlur=Math.max(3,h*.008);ctx.shadowOffsetX=1;ctx.shadowOffsetY=2}ctx.fillText(text,x,y)}
  ctx.restore();
 }
 function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function drawLogoMark(x,y,w,h){const mode=$('logoMask').value;ctx.save();if(mode!=='none'){ctx.beginPath();if(mode==='circle'){const d=Math.min(w,h);ctx.arc(x+w/2,y+h/2,d/2,0,Math.PI*2)}else if(mode==='hex'){const d=Math.min(w,h),cx=x+w/2,cy=y+h/2;for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6,px=cx+Math.cos(a)*d/2,py=cy+Math.sin(a)*d/2;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath()}else ctx.roundRect(x,y,w,h,Math.min(w,h)*.18);ctx.clip();}if(mode==='circle'||mode==='hex'){const side=Math.min(w,h);ctx.drawImage(logo,x+(w-side)/2,y+(h-side)/2,side,side)}else ctx.drawImage(logo,x,y,w,h);ctx.restore()}
 function renderVideoFrame(){if(video.paused||video.ended)return;paint(video);raf=requestAnimationFrame(renderVideoFrame)}
 $('applyBtn').onclick=()=>{updatePreview();setStatus('Vorschau aktualisiert.')};
-$('resetBtn').onclick=()=>{$('wmText').value='@rocklore';$('position').value='br';$('opacity').value=75;$('scale').value=6;$('margin').value=4;$('color').value='#ffffff';$('shadow').value='yes';$('plate').value='none';$('outline').value='dark';$('quality').value='png';logo=null;revokeLogo();$('logoInput').value='';updateLabels();updatePreview()};
-$('savePresetBtn').onclick=()=>{const ids=['wmText','position','opacity','scale','margin','color','shadow','plate','outline','quality'];const preset={};ids.forEach(id=>preset[id]=$(id).value);try{localStorage.setItem('rocklorePreset',JSON.stringify(preset));setStatus('Deine Einstellungen wurden auf diesem Gerät gespeichert.')}catch(e){setStatus('Speichern ist in diesem Browser nicht verfügbar.')}};
+$('resetBtn').onclick=()=>{$('wmText').value='@rocklore';$('position').value='br';$('template').value='custom';$('logoMask').value='none';$('font').value='system-ui,sans-serif';$('rotation').value=0;$('repeat').value='no';$('opacity').value=75;$('scale').value=6;$('margin').value=4;$('color').value='#ffffff';$('shadow').value='yes';$('plate').value='none';$('outline').value='dark';$('quality').value='png';logo=null;revokeLogo();$('logoInput').value='';updateLabels();updatePreview()};
+$('savePresetBtn').onclick=()=>{const ids=['wmText','position','opacity','scale','margin','color','shadow','plate','outline','quality','font','rotation','repeat','template','logoMask'];const preset={};ids.forEach(id=>preset[id]=$(id).value);try{localStorage.setItem('rocklorePreset',JSON.stringify(preset));setStatus('Deine Einstellungen wurden auf diesem Gerät gespeichert.')}catch(e){setStatus('Speichern ist in diesem Browser nicht verfügbar.')}};
 try{const preset=JSON.parse(localStorage.getItem('rocklorePreset')||'null');if(preset)Object.entries(preset).forEach(([id,v])=>{if($(id))$(id).value=v})}catch(e){}updateLabels();
 function canvasBlob(type,quality){return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Datei konnte nicht erstellt werden.')),type,quality))}
 $('exportBtn').onclick=async()=>{

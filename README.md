@@ -1,25 +1,14 @@
-# Rocklore Social
+# Rocklore Social v4
 
-Eine installierbare, mobile Web-App (PWA) zum Branding von Bildern und Videos. Die Verarbeitung findet lokal im Browser statt.
+Responsive PWA für Bild-/Video-Wasserzeichen. Medienverarbeitung erfolgt lokal im Browser.
 
-## Funktionen
-- Bilder und Videos importieren und live vorschauen
-- Text-Wasserzeichen oder eigenes Bildlogo
-- Position, Größe, Transparenz, Randabstand und Schriftfarbe
-- Optionaler Hintergrund und Kontur für bessere Lesbarkeit
-- PNG- oder JPG-Export für Bilder
-- WebM-Export für Videos, sofern der Browser MediaRecorder und Canvas-Aufzeichnung unterstützt
-- Native Teilen-Funktion, sofern das Gerät Dateien teilen kann
-- Wasserzeichen-Einstellungen lokal auf dem Gerät merken
-- Installierbar auf Android und iPhone, inklusive App-Icons und Offline-Cache
+## Veröffentlichung
+Alle vier Dateien im Stammverzeichnis des GitHub-Repositories ersetzen/hochladen und committen. In Repository Settings → Pages muss Source auf GitHub Actions stehen, wenn der vorhandene Deployment-Workflow genutzt wird.
 
-## Veröffentlichung mit GitHub Pages
-1. GitHub Pages in den Repository-Einstellungen aktivieren.
-2. Branch `main`, Ordner `/(root)` auswählen und speichern.
-3. Die veröffentlichte HTTPS-Adresse auf dem Gerät in Chrome oder Safari öffnen.
-4. Unter Android: Menü → **App installieren** bzw. **Zum Startbildschirm hinzufügen**.
+## Neu in v4
+- Responsives Branding mit eingebettetem Rocklore-R-Logo.
+- Automatisch skalierende Logo-Maske: Original, abgerundet, Kreis oder Sechseck.
+- Kachel-Wasserzeichen unterstützt jetzt auch hochgeladene Logos.
+- Service-Worker-Cache auf v4 aktualisiert.
 
-## Hinweise
-- Diese Version veröffentlicht nicht automatisch bei Instagram, TikTok, Facebook oder YouTube.
-- Große Videos benötigen ausreichend freien Arbeitsspeicher.
-- Keine API-Schlüssel oder Zugangstoken im Frontend speichern.
+Hinweis: Videoexport hängt von Browser-/Codec-Unterstützung ab. Teilen öffnet die native Freigabe, veröffentlicht nicht automatisch auf Social-Media-Plattformen.
