@@ -9,6 +9,8 @@
   "background_color": "#101116",
   "theme_color": "#101116",
   "description": "Rocklore Social: Bilder und Videos branden, exportieren und teilen.",
+  "lang": "de",
+  "categories": ["photo", "video", "productivity"],
   "icons": [
     {
       "src": "./icons/icon-192.png",
